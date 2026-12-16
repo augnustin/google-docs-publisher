@@ -28,9 +28,9 @@ var generateIframe = function(hash, callback) {
       return callback(null);
     }
     var result = processGoogleHTML(body);
-    mc.set(hash, result, function(err, val) {
+    mc.set(hash, result, {expires: 30}, function(err, val) {
       console.log('Wrote', hash);
-    }, 30);
+    });
     callback(result);
   }).end();
 }
